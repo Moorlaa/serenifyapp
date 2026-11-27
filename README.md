@@ -10,10 +10,14 @@ Serenify explores how a single browser interface can connect a chat response, a 
 
 *The hosted application with its initial conversation and generative visual scene.*
 
+## My contribution
+
+I integrated Gemini into Serenify's chat and text-reframing features. I added a flow that generates alternative perspectives on a negative thought, lets the user choose one, and displays that choice in the visual scene. I also configured the assistant's functions and response behavior.
+
 ## Interaction
 
-- **Flow:** a p5.js particle scene responds to the application's mood, tempo and key state. Web Audio generates ambient sound and interaction effects.
-- **Breathe:** a guided breathing scene replaces the main visualizer, with selectable breathing profiles and a changing sound envelope.
+- **Flow:** tempo state controls a p5.js particle scene, while ambient presets select its palette. Web Audio generates ambient sound and scale-based interaction tones.
+- **Breathe:** a guided scene replaces the main visualizer, with selectable visual breathing profiles and an ambient audio layer.
 - **Burn Thoughts:** a text interaction combines an animated visual effect with suggested alternative phrasings. The server provides a fallback when the model is unavailable.
 - **Music suggestions:** the server can look up a suggested track through Spotify and display an embedded player.
 
@@ -21,9 +25,11 @@ The frontend is built with React. A Node.js/Express server handles Gemini reques
 
 ## Engineering verification
 
-The React interface connects to a Node.js/Express service for Gemini requests, optional Spotify lookup and response normalization. Musical key and tempo state drive the visual scene and procedural sound.
+React coordinates the interaction flow while p5.js runs the visual scene and Web Audio generates sound. Model-suggested tempo controls particle motion; musical key selects notes for particle-triggered tones. Ambient presets control the visual palette.
 
-On 27 November 2026, seven local assertions checked the server health endpoint, configuration handling, input validation, fallback response and route behavior using synthetic input. The hosted frontend also returned HTTP 200.
+The assistant has explicit opening and closing states, with pending transition timers cancelled as the interaction changes. The Node.js/Express service connects Gemini responses to optional Spotify lookup, normalizes suggested alternative phrasings and supplies a local fallback for that endpoint.
+
+On 27 November 2026, seven local assertions checked health, configuration handling, empty-input rejection, fallback response and route behavior using synthetic input without provider credentials. The hosted frontend also returned HTTP 200.
 
 ## Run locally
 
