@@ -4,10 +4,10 @@ React interface for the Serenify team project, combining p5.js animation, Web Au
 
 ## Structure
 
-- `App.jsx` coordinates Flow/Breathe modes, the text interaction and assistant opening/closing transitions.
-- `EvolutionaryVisualizer` runs the p5 scene. Tempo state controls particle motion; ambient presets control the palette. Four visual breathing presets use timed phases.
-- `useAudioEngine` manages ambient sources, gain/filter controls, stereo positioning and interaction tones selected from the current musical key.
-- `useChat` calls the Express service and updates the conversation, track selection, tempo and key state. Spotify playback uses an embedded player.
+1. `App.jsx` coordinates Flow/Breathe modes, the text interaction and assistant opening/closing transitions.
+2. `EvolutionaryVisualizer` runs the p5 scene. Tempo state controls particle motion; ambient presets control the palette. Four visual breathing presets use timed phases.
+3. `useAudioEngine` manages ambient sources, gain/filter controls, stereo positioning and interaction tones selected from the current musical key.
+4. `useChat` calls the Express service and updates the conversation, track selection, tempo and key state. Spotify playback uses an embedded player.
 
 These controls use application state and model estimates, rather than analysis of Spotify's audio stream. The visual breathing presets and audio modulation currently have separate timing.
 
