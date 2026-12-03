@@ -1,6 +1,6 @@
 # Serenify
 
-A Gemini powered audiovisual web app exploring music, reflection and interactive visuals.
+An audiovisual web app using Gemini to explore music, reflection and interactive visuals.
 
 Serenify explores how a single browser interface can connect a chat response, a musical suggestion and a changing visual scene. It was developed as a student team project by **Alberto Bollino, Wilma Bertilsson and Matteo Orlandin**.
 
@@ -25,7 +25,7 @@ The frontend is built with React. A Node.js/Express server handles Gemini reques
 
 ## Engineering verification
 
-React coordinates the interaction flow while p5.js runs the visual scene and Web Audio generates sound. Model suggested tempo controls particle motion; musical key selects notes for particle triggered tones. Ambient presets control the visual palette.
+React coordinates the interaction flow while p5.js runs the visual scene and Web Audio generates sound. The tempo suggested by the model controls particle motion; the musical key selects notes for tones triggered by particles. Ambient presets control the visual palette.
 
 The assistant has explicit opening and closing states, with pending transition timers cancelled as the interaction changes. The Node.js/Express service connects Gemini responses to optional Spotify lookup, normalizes suggested alternative phrasings and supplies a local fallback for that endpoint.
 
