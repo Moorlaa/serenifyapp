@@ -1,35 +1,24 @@
 # Serenify
 
-An audiovisual web app using Gemini to explore music, reflection and interactive visuals.
+A listener writes a thought, sees a few ways to express it and picks the words that stay on screen. We built Serenify as a student team project combining conversation, music and interactive visuals.
 
-Serenify explores how a single browser interface can connect a chat response, a musical suggestion and a changing visual scene. It was developed as a student team project by **Alberto Bollino, Wilma Bertilsson and Matteo Orlandin**.
-
-[Hosted frontend](https://music-therapy-app-246ba.web.app/) · [Original team repository](https://github.com/Quentin50ino/music-therapy-app)
+[**View the project slide**](docs/Serenify.pdf) · [Hosted interface](https://music-therapy-app-246ba.web.app/) · [Team repository](https://github.com/Quentin50ino/music-therapy-app)
 
 ![Serenify interface](assets/interface.jpg)
 
-*The hosted application with its initial conversation and generative visual scene.*
-
 ## My contribution
 
-I integrated Gemini into Serenify's chat and text reframing features. I added a flow that generates alternative perspectives on a negative thought, lets the user choose one, and displays that choice in the visual scene. I also configured the assistant's functions and response behavior.
+I integrated Gemini into the chat, configured the assistant's behavior and built the interaction that lets a listener choose an alternative phrasing and see it in the scene.
 
 ## Interaction
 
-1. **Flow:** tempo state controls a p5.js particle scene, while ambient presets select its palette. Web Audio generates ambient sound and scale based interaction tones.
-2. **Breathe:** a guided scene replaces the main visualizer, with selectable visual breathing profiles and an ambient audio layer.
-3. **Burn Thoughts:** a text interaction combines an animated visual effect with suggested alternative phrasings. The server provides a fallback when the model is unavailable.
-4. **Music suggestions:** the server can look up a suggested track through Spotify and display an embedded player.
-
-The frontend is built with React. A Node.js/Express server handles Gemini requests, optional Spotify lookup and response normalization. API credentials stay in the server configuration.
+The tempo changes how the particles move. The key determines the notes they play. A listener can switch to a guided breathing scene or explore a suggested track through the embedded player.
 
 ## Engineering verification
 
-React coordinates the interaction flow while p5.js runs the visual scene and Web Audio generates sound. The tempo suggested by the model controls particle motion; the musical key selects notes for tones triggered by particles. Ambient presets control the visual palette.
+The frontend uses React, p5.js and Web Audio. A Node.js and Express service handles model requests and optional Spotify lookup. The reframing feature has a local fallback when the model is unavailable.
 
-The assistant has explicit opening and closing states, with pending transition timers cancelled as the interaction changes. The Node.js/Express service connects Gemini responses to optional Spotify lookup, normalizes suggested alternative phrasings and supplies a local fallback for that endpoint.
-
-On 27 November 2026, seven local assertions checked health, configuration handling, empty input rejection, fallback response and route behavior using synthetic input without provider credentials. The hosted frontend also returned HTTP 200.
+Seven local checks covered configuration, input handling, fallback behavior and server routes.
 
 ## Run locally
 
